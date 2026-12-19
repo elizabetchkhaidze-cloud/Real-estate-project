@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="auth-logo"><img src="/images/logo.png" alt=""> Estatein</a>
+    <h1>Create Account</h1>
+    <p class="sub">Join Estatein and find your dream property.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="auth-field">
+        <input appHighlight class="auth-input" type="text" formControlName="name" placeholder="Full Name">
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small class="auth-err">Enter your name</small>
+        }
+      </div>
+
+      <div class="auth-field">
+        <input appHighlight class="auth-input" type="email" formControlName="email" placeholder="Email">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="auth-err">Enter a valid email</small>
+        }
+      </div>
+
+      <div class="auth-field">
+        <div class="pass-wrap">
+          <input appHighlight class="auth-input" [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password">
+          <button type="button" class="show" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="auth-err">Minimum 6 characters</small>
+        }
+      </div>
+
+      <div class="auth-field">
+        <input appHighlight class="auth-input" [type]="showPassword ? 'text' : 'password'" formControlName="confirm" placeholder="Confirm Password">
+        @if (form.controls.confirm.touched && form.hasError('mismatch')) {
+          <small class="auth-err">Passwords do not match</small>
+        }
+      </div>
+
+      <label class="auth-check">
+        <input type="checkbox" formControlName="agree">
+        <span>I agree with Terms of Use and Privacy Policy</span>
+      </label>
+      @if (form.controls.agree.touched && form.controls.agree.invalid) {
+        <small class="auth-err">Please accept the terms</small>
+      }
+
+      @if (error()) { <p class="auth-err center">{{ error() }}</p> }
+
+      <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+    </form>
+  </div>
+
+  <p class="auth-switch">Already have an account? <a routerLink="/login">Sign In</a></p>
+</div>

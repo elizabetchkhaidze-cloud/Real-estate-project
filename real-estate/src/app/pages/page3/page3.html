@@ -1,0 +1,70 @@
+<section class="container services-hero">
+  <h1>Elevate Your Real Estate Experience</h1>
+  <p>Welcome to Estatein, where your real estate aspirations meet expert guidance. Explore our comprehensive range of services, each designed to cater to your unique needs and dreams.</p>
+</section>
+
+<section class="container features">
+  @for (f of features; track f.title) {
+    <div class="feature-card">
+      <span class="feature-arrow">↗</span>
+      <div class="feature-icon"><img [src]="'/images/' + f.icon" alt=""></div>
+      <p>{{ f.title }}</p>
+    </div>
+  }
+</section>
+
+@for (s of sections; track s.title) {
+  <section class="container section">
+    <div class="section-head">
+      <div>
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.text }}</p>
+      </div>
+    </div>
+
+    <div class="service-grid">
+      @for (item of s.items; track item.title) {
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><img [src]="'/images/' + item.icon" alt=""></div>
+            <h3>{{ item.title }}</h3>
+          </div>
+          <p>{{ item.text }}</p>
+        </div>
+      }
+
+      <div class="service-card cta-card">
+        <div class="cta-card-top">
+          <h3>{{ s.ctaTitle }}</h3>
+          <a href="#" class="btn">Learn More</a>
+        </div>
+        <p>{{ s.ctaText }}</p>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="container section invest">
+  <div class="invest-left">
+    <h2>Smart Investments, Informed Decisions</h2>
+    <p>Building a real estate portfolio requires a strategic approach. Estatein's Investment Advisory Service empowers you to make smart investments and informed decisions.</p>
+
+    <div class="service-card cta-card">
+      <h3>Unlock Your Investment Potential</h3>
+      <p>Explore our Property Management Service categories and let us handle the complexities while you enjoy the benefits of property ownership.</p>
+      <a href="#" class="btn full">Learn More</a>
+    </div>
+  </div>
+
+  <div class="invest-right">
+    @for (i of investments; track i.title) {
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon"><img [src]="'/images/' + i.icon" alt=""></div>
+          <h3>{{ i.title }}</h3>
+        </div>
+        <p>{{ i.text }}</p>
+      </div>
+    }
+  </div>
+</section>

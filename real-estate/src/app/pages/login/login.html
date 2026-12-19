@@ -1,0 +1,34 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="auth-logo"><img src="/images/logo.png" alt=""> Estatein</a>
+    <h1>Sign In</h1>
+    <p class="sub">Welcome back! Sign in to continue your property search.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="auth-field">
+        <input appHighlight class="auth-input" type="email" formControlName="email" placeholder="Email">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="auth-err">Enter a valid email</small>
+        }
+      </div>
+
+      <div class="auth-field">
+        <div class="pass-wrap">
+          <input appHighlight class="auth-input" [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password">
+          <button type="button" class="show" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="auth-err">Minimum 6 characters</small>
+        }
+      </div>
+
+      <a routerLink="/forgot-password" class="forgot">Forgot Password</a>
+
+      @if (error()) { <p class="auth-err center">{{ error() }}</p> }
+
+      <button type="submit" class="btn btn-primary auth-btn">Sign In</button>
+    </form>
+  </div>
+
+  <p class="auth-switch">New to Estatein? <a routerLink="/register">Join Now</a></p>
+</div>

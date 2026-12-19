@@ -1,0 +1,81 @@
+@if (!isAuthPage()) {
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a routerLink="/" class="logo">
+        <img src="/images/logo.png" alt="Estatein"> Estatein
+      </a>
+      <nav class="menu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a href="#">About Us</a>
+        <a routerLink="/properties" routerLinkActive="active">Properties</a>
+        <a routerLink="/services" routerLinkActive="active">Services</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn">Contact Us</a>
+        @if (auth.isLoggedIn()) {
+          <button class="btn" (click)="logout()">Logout</button>
+        } @else {
+          <a routerLink="/login" class="btn btn-primary">Login</a>
+        }
+      </div>
+    </div>
+  </header>
+}
+
+<router-outlet />
+
+@if (!isAuthPage()) {
+  <section class="container cta">
+    <div>
+      <h2>Start Your Real Estate Journey Today</h2>
+      <p>Your dream property is just a click away. Whether you're looking for a new home, a strategic investment, or expert real estate advice, Estatein is here to assist you every step of the way. Take the first step towards your real estate goals and explore our available properties or get in touch with our team for personalized assistance.</p>
+    </div>
+    <a href="#" class="btn btn-primary">Explore Properties</a>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a routerLink="/" class="logo"><img src="/images/logo.png" alt="Estatein"> Estatein</a>
+          <div class="subscribe">
+            <input type="email" placeholder="Enter Your Email">
+            <span>➤</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Home</h4>
+          <a href="#">Hero Section</a><a href="#">Features</a><a href="#">Properties</a><a href="#">Testimonials</a><a href="#">FAQ's</a>
+        </div>
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <a href="#">Our Story</a><a href="#">Our Works</a><a href="#">How It Works</a><a href="#">Our Team</a><a href="#">Our Clients</a>
+        </div>
+        <div class="footer-col">
+          <h4>Properties</h4>
+          <a href="#">Portfolio</a><a href="#">Categories</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Valuation Mastery</a><a href="#">Strategic Marketing</a><a href="#">Negotiation Wizardry</a><a href="#">Closing Success</a><a href="#">Property Management</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <a href="#">Contact Form</a><a href="#">Our Offices</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copy">
+          <span>@2023 Estatein. All Rights Reserved.</span>
+          <a href="#">Terms &amp; Conditions</a>
+        </div>
+        <div class="socials">
+          <a href="#" class="round"><img src="/images/facebook.png" alt="Facebook"></a>
+          <a href="#" class="round"><img src="/images/linkedin.png" alt="LinkedIn"></a>
+          <a href="#" class="round"><img src="/images/twitter.png" alt="Twitter"></a>
+          <a href="#" class="round"><img src="/images/youtube.png" alt="YouTube"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+}

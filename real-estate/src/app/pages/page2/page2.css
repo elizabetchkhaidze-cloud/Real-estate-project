@@ -1,0 +1,136 @@
+.find { padding-top: 70px; }
+.find h1 { font-size: 48px; font-weight: 600; margin-bottom: 16px; }
+.find p { color: var(--gray); font-size: 14px; line-height: 1.6; max-width: 900px; margin-bottom: 50px; }
+
+.search-box {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px;
+  max-width: 880px; margin: 0 auto 16px;
+}
+.search-box input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-family: inherit; font-size: 18px; padding: 0 8px;
+}
+
+.filters {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px;
+}
+
+/* ყველა ველი და select */
+.control {
+  width: 100%;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.control::placeholder { color: #666; }
+.control:focus { border-color: var(--purple); }
+textarea.control { resize: vertical; }
+
+/* select: ნაცრისფერი ტექსტი და საკუთარი ისარი */
+select.control {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  color: #666;
+  padding-right: 56px;
+  background-image: url("data:image/png+xml;utf8,<png xmlns='http://www.w3.org/2000/png' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></png>");
+  background-repeat: no-repeat;
+  background-position: right 24px center;
+}
+select.control option { background: var(--card); color: var(--text); }
+
+/* არჩევის მერე ფორმის select-ში ტექსტი თეთრდება */
+.field select.control:not(:has(option[value=""]:checked)) { color: var(--text); }
+
+.chip {
+  display: inline-block; background: #1f1f1f; border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 12px; font-size: 12px; margin-bottom: 14px;
+}
+
+/* ფორმა */
+.form-card {
+  background: #141414; border: 1px solid var(--border);
+  border-radius: 14px; padding: 50px;
+}
+.form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.span2 { grid-column: span 2; }
+.span4 { grid-column: span 4; }
+.field label { display: block; margin-bottom: 12px; font-size: 16px; font-weight: 500; }
+.err { display: block; color: #ff5a5a; font-size: 12px; margin-top: 6px; }
+.success { color: #4cd37b; margin-top: 20px; font-size: 16px; }
+
+/* Contact Method */
+.field .radios { display: flex; gap: 16px; }
+.field .radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #666;
+  cursor: pointer;
+}
+.radio img { width: 20px; height: 20px; }
+.radio span { flex: 1; }
+.radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--purple);
+  background: transparent;
+  cursor: pointer;
+}
+.radio input:checked { background: var(--purple); }
+
+/* checkbox */
+.form-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.agree { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #999; }
+.field .agree { margin-bottom: 0; }
+.agree input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px; height: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.agree input:checked {
+  background-color: var(--purple);
+  border-color: var(--purple);
+  background-image: url("data:image/png+xml;utf8,<png xmlns='http://www.w3.org/2000/png' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></png>");
+  background-size: 16px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.agree u { color: #ccc; }
+
+@media (max-width: 992px) {
+  .filters { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: repeat(2, 1fr); }
+  .span4 { grid-column: span 2; }
+  .form-card { padding: 30px; }
+}
+@media (max-width: 600px) {
+  .find h1 { font-size: 32px; }
+  .search-box { flex-direction: column; align-items: stretch; }
+  .filters { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .span2, .span4 { grid-column: span 1; }
+  .form-card { padding: 20px; }
+  .field .radios { flex-direction: column; }
+  .form-bottom { flex-direction: column; align-items: flex-start; }
+  .form-bottom .btn { width: 100%; }
+}

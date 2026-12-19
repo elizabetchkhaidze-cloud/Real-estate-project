@@ -1,0 +1,148 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+          <img class="circle-badge" src="/images/circle-badge.png" alt="Discover Your Dream Property">
+      <h1>Discover Your Dream Property with Estatein</h1>
+      <p>Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.</p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn">Learn More</a>
+        <a href="#" class="btn btn-primary">Browse Properties</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>200+</h3>
+          <span>Happy Customers</span>
+        </div>
+        <div class="stat">
+          <h3>10k+</h3>
+          <span>Properties For Clients</span>
+        </div>
+        <div class="stat">
+          <h3>16+</h3>
+          <span>Years of Experience</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="/images/hero-building.png" alt="Building">
+    </div>
+  </div>
+</section>
+<section class="container features">
+  @for (f of features; track f.title) {
+    <div class="feature-card">
+      <span class="feature-arrow">↗</span>
+      <div class="feature-icon"><img [src]="'/images/' + f.icon" alt=""></div>
+      <p>{{ f.title }}</p>
+    </div>
+  }
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <h2>Featured Properties</h2>
+      <p>Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments available through Estatein. Click "View Details" for more information.</p>
+    </div>
+    <a href="#" class="btn">View All Properties</a>
+  </div>
+
+  <div class="cards">
+    @for (p of properties; track p.title) {
+      <div class="property-card">
+        <img class="property-img" [src]="'/images/' + p.image" [alt]="p.title">
+        <h3>{{ p.title }}</h3>
+        <p class="property-text">{{ p.text }} <a href="#" class="read-more">Read More</a></p>
+        <div class="tags">
+          <span class="tag"><img src="/images/bed.png" alt=""> {{ p.beds }}-Bedroom</span>
+          <span class="tag"><img src="/images/bath.png" alt=""> {{ p.baths }}-Bathroom</span>
+          <span class="tag"><img src="/images/villa.png" alt=""> {{ p.type }}</span>
+        </div>
+        <div class="property-bottom">
+          <div>
+            <small>Price</small>
+            <strong>{{ p.price }}</strong>
+          </div>
+          <a href="#" class="btn btn-primary">View Property Details</a>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="pager">
+    <span>01 <small>of 60</small></span>
+    <div class="pager-buttons">
+      <button class="round">←</button>
+      <button class="round">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <h2>What Our Clients Say</h2>
+      <p>Read the success stories and heartfelt testimonials from our valued clients. Discover why they chose Estatein for their real estate needs.</p>
+    </div>
+    <a href="#" class="btn">View All Testimonials</a>
+  </div>
+
+  <div class="cards">
+    @for (t of testimonials; track t.name) {
+      <div class="property-card">
+        <div class="stars">
+          @for (s of stars; track s) { <span class="star">★</span> }
+        </div>
+        <h3>{{ t.title }}</h3>
+        <p class="property-text">{{ t.text }}</p>
+        <div class="client">
+          <img [src]="'/images/' + t.avatar" [alt]="t.name">
+          <div>
+            <strong>{{ t.name }}</strong>
+            <small>{{ t.place }}</small>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="pager">
+    <span>01 <small>of 10</small></span>
+    <div class="pager-buttons">
+      <button class="round">←</button>
+      <button class="round">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Find answers to common questions about Estatein's services, property listings, and the real estate process. We're here to provide clarity and assist you every step of the way.</p>
+    </div>
+    <a href="#" class="btn">View All FAQ's</a>
+  </div>
+
+  <div class="cards">
+    @for (f of faqs; track f.question) {
+      <div class="property-card">
+        <h3 class="faq-title">{{ f.question }}</h3>
+        <p class="property-text">{{ f.text }}</p>
+        <a href="#" class="btn">Read More</a>
+      </div>
+    }
+  </div>
+
+  <div class="pager">
+    <span>01 <small>of 10</small></span>
+    <div class="pager-buttons">
+      <button class="round">←</button>
+      <button class="round">→</button>
+    </div>
+  </div>
+</section>
+
